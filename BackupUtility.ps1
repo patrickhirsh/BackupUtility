@@ -17,11 +17,11 @@ param (
 )
 
 # resolve default log location
-if (-not $LogDestination) { $LogDestination = "C:\Backup\$Hostname" }
+if (-not $LogDestination) { $LogDestination = "C:\BackupUtility\$Hostname" }
 if (-not ($LogDestination -match '^[A-Z]:\\$')) { New-Item -Path $LogDestination -ItemType Directory -Force | Out-Null }
 
 # construct log file name
-$taskname = "'$hostname' Backup"
+$taskname = "BackupUtility"
 $timestamp = (Get-Date).ToString('yyyy-MM-dd-HH-mm-ss')
 $logFile = "$LogDestination\$hostname-backup-$timestamp.log"
 
