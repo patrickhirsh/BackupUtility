@@ -33,7 +33,7 @@ robocopy $Source $Destination /MIR /NP /MT:8 /COPY:DAT /R:3 /W:5 /LOG:$logFile
 $exitCode = $LASTEXITCODE
 
 # check exit code and report errors. exit codes < 8 are warnings / info 
-if ($exitCode -ge 0) {
+if ($exitCode -ge 8) {
 	Add-Type -AssemblyName PresentationFramework
 	[System.Windows.MessageBox]::Show("Backup of '$hostname' Failed! (Exit Code $exitCode)`n`nSource:'$Source'`nDestination:'$Destination'`n`nSee log: '$logFile'", "$taskname")
 }
